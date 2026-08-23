@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="材料発注">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>ELXIA 材料発注</title>
+<style>
+:root{--bg:#f2f4f7;--ink:#1a1f2b;--sub:#5b6573;--brand:#1f3a5f;--brand2:#2f6fed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.logo{width:120px;height:120px;border-radius:28px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin-bottom:18px}
+h1{font-size:22px;margin:0 0 6px;color:var(--brand)}
+p{margin:0 0 18px;color:var(--sub);font-size:15px;text-align:center;line-height:1.6;max-width:420px}
+a.btn{display:block;width:100%;max-width:420px;padding:16px;border-radius:14px;background:var(--brand2);color:#fff;text-decoration:none;font-size:18px;font-weight:700;text-align:center}
+.hint{margin-top:22px;font-size:13px;color:var(--sub);max-width:420px;line-height:1.7;background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:12px 14px}
+.hint b{color:var(--ink)}
+.small{font-size:12px;color:var(--sub);margin-top:14px}
+</style>
+</head>
+<body>
+<img class="logo" src="icon-512.png" alt="ELXIA">
+<h1>ELXIA 材料発注</h1>
+<p>材料発注アプリ（Google）の入口です。</p>
+<a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbwNZuk83ep-k_eu7YOdIC4xVYF3lq9U3nwa_cdipgo2YtfaGgfmj4qcbfPf8TV1QJMkOA/exec">材料発注アプリを開く</a>
+<div class="hint"><b>iPhoneに置くには</b>：この画面で 共有 →「ホーム画面に追加」。次からはアイコンをタップするだけで発注アプリが開きます（最初の1回だけGoogleログイン：elxia.2019）。</div>
+<div class="small" id="status"></div>
+<script>
+(function(){
+  var GAS = "https://script.google.com/macros/s/AKfycbwNZuk83ep-k_eu7YOdIC4xVYF3lq9U3nwa_cdipgo2YtfaGgfmj4qcbfPf8TV1QJMkOA/exec";
+  var auto = /[?&]auto=1/.test(location.search) || window.navigator.standalone === true;
+  if (auto) { document.getElementById('status').textContent = '発注アプリを開いています…'; location.replace(GAS); }
+})();
+</script>
+</body>
+</html>
